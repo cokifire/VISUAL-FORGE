@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="映造视觉 VISUAL FORGE — 短视频制作、AI影像创作、商业宣传与三维视觉。让创意拥有画面，让内容产生价值。">
+  <title>映造视觉 VISUAL FORGE｜让创意拥有画面</title>
+  <style>
+    :root{
+      --bg:#101014;--panel:#18181e;--panel2:#202027;--ink:#f4f0e9;--muted:#aaa6a0;
+      --line:rgba(255,255,255,.13);--gold:#c8a879;--red:#9f493f;--max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+    .section{padding:112px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px}
+    h2{font-size:clamp(32px,5vw,58px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 0;font-weight:600}
+    .section-intro{max-width:410px;color:var(--muted);font-size:14px}
+    .nav{position:fixed;z-index:30;top:0;left:0;right:0;background:rgba(16,16,20,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em}
+    .brand-mark{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:20px}
+    .brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.24em;font-weight:500;margin-top:-3px}
+    .nav-links{display:flex;gap:26px;color:#d2cec8;font-size:12px}
+    .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--gold)}
+    .nav-cta{border:1px solid rgba(200,168,121,.6);padding:9px 16px;color:var(--gold);font-size:11px;letter-spacing:.08em}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);padding:8px 11px}
+    .hero{min-height:760px;height:min(900px,100svh);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:76px}
+    .hero-art{position:absolute;inset:0 0 0 37%;background:
+      radial-gradient(ellipse at 68% 42%,rgba(159,73,63,.34),transparent 34%),
+      radial-gradient(ellipse at 52% 65%,rgba(200,168,121,.16),transparent 33%),
+      linear-gradient(115deg,transparent 20%,rgba(255,255,255,.035) 50%,transparent 75%);}
+    .hero-art:before{content:"";position:absolute;width:58vw;height:58vw;max-width:780px;max-height:780px;border:1px solid rgba(200,168,121,.24);border-radius:50%;right:2%;top:4%;box-shadow:0 0 0 45px rgba(200,168,121,.025),0 0 0 110px rgba(200,168,121,.018)}
+    .hero-art:after{content:"";position:absolute;right:13%;top:16%;width:34%;height:68%;background:linear-gradient(145deg,rgba(235,218,191,.15),rgba(75,45,43,.06) 40%,rgba(0,0,0,.35));clip-path:polygon(48% 0,100% 14%,78% 100%,0 84%);border:1px solid rgba(255,255,255,.1);filter:drop-shadow(0 20px 60px #000)}
+    .hero-content{position:relative;z-index:2;max-width:700px;padding:70px 0}
+    .hero-kicker{display:flex;align-items:center;gap:14px;color:var(--gold);font-size:11px;letter-spacing:.24em}
+    .hero-kicker:before{content:"";width:42px;height:1px;background:var(--gold)}
+    .hero h1{font-size:clamp(54px,8.5vw,112px);line-height:.98;letter-spacing:-.07em;margin:28px 0 20px;font-weight:600}
+    .hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px rgba(244,240,233,.72);font-weight:400}
+    .hero-en{font-family:Georgia,serif;font-size:clamp(13px,1.5vw,18px);letter-spacing:.26em;color:var(--gold)}
+    .hero-copy{max-width:440px;color:#c2bdb6;font-size:15px;margin:26px 0 34px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;font-size:12px;letter-spacing:.1em;border:1px solid var(--gold);transition:.25s}
+    .btn.primary{background:var(--gold);color:#171411}.btn.primary:hover{background:#e0c49c}
+    .btn.ghost{color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+    .hero-meta{position:absolute;bottom:34px;left:0;right:0;display:flex;justify-content:space-between;color:#77736f;font-size:10px;letter-spacing:.16em}
+    .scroll{display:flex;align-items:center;gap:12px}.scroll:before{content:"";height:1px;width:42px;background:var(--gold)}
+    .manifesto{display:grid;grid-template-columns:1fr 1.3fr;gap:10%;align-items:start}
+    .manifesto-quote{font-size:clamp(26px,4vw,44px);line-height:1.35;letter-spacing:-.035em}
+    .manifesto-quote em{font-style:normal;color:var(--gold)}
+    .manifesto-text{color:var(--muted);max-width:470px;font-size:14px}
+    .manifesto-text p{margin:0 0 18px}
+    .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .service{background:var(--bg);padding:34px;min-height:245px;position:relative;transition:background .25s}
+    .service:hover{background:var(--panel)}
+    .service-no{font-family:Georgia,serif;color:var(--gold);font-size:13px}
+    .service h3{font-size:23px;margin:18px 0 4px;font-weight:500}
+    .service .en{font-family:Georgia,serif;color:#77716b;font-size:12px;letter-spacing:.12em}
+    .service p{color:var(--muted);font-size:13px;max-width:420px;margin:16px 0 0}
+    .service-arrow{position:absolute;right:30px;top:30px;color:var(--gold);font-size:20px}
+    .portfolio{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .work-card{position:relative;min-height:300px;overflow:hidden;background:#242126;border:1px solid var(--line)}
+    .work-card.large{grid-row:span 2;min-height:620px}
+    .work-visual{position:absolute;inset:0;transition:transform .7s}
+    .work-card:hover .work-visual{transform:scale(1.045)}
+    .visual-architecture{background:linear-gradient(160deg,transparent 20%,rgba(0,0,0,.6)),radial-gradient(ellipse at 70% 25%,#bd8d70,transparent 27%),linear-gradient(130deg,#1d2429,#5a4742 48%,#17191e)}
+    .visual-architecture:before{content:"";position:absolute;left:30%;top:10%;width:34%;height:90%;background:linear-gradient(90deg,#25272c,#a68b79 45%,#28272b);clip-path:polygon(40% 0,100% 14%,82% 100%,0 87%);box-shadow:30px 10px 70px #000}
+    .visual-product{background:radial-gradient(ellipse at 50% 55%,#a67b54,transparent 25%),linear-gradient(140deg,#28211e,#111114 65%)}
+    .visual-product:before{content:"";position:absolute;width:90px;height:210px;left:calc(50% - 45px);top:23%;border-radius:25px 25px 16px 16px;background:linear-gradient(90deg,#28231f,#d0b28a 42%,#4a3930);box-shadow:0 30px 50px #000}
+    .visual-ai{background:radial-gradient(ellipse at 55% 45%,#9b4e43,transparent 24%),radial-gradient(ellipse at 25% 70%,#4a5360,transparent 30%),#17161b}
+    .visual-ai:before{content:"";position:absolute;inset:12%;border:1px solid rgba(226,193,151,.35);transform:rotate(-13deg);box-shadow:0 0 70px rgba(185,104,82,.25)}
+    .visual-motion{background:linear-gradient(125deg,#171a20,#41434a 45%,#171519)}
+    .visual-motion:before{content:"";position:absolute;inset:-20% 20%;border:1px solid rgba(220,205,184,.35);transform:skew(-22deg);box-shadow:40px 0 0 rgba(200,168,121,.12),80px 0 0 rgba(200,168,121,.08)}
+    .work-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent 58%);display:flex;flex-direction:column;justify-content:end;padding:28px}
+    .work-type{font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+    .work-overlay h3{font-size:25px;font-weight:500;margin:7px 0 3px}
+    .work-overlay p{font-size:12px;color:#c0bbb4;margin:0}
+    .tag{display:inline-block;border:1px solid rgba(255,255,255,.28);padding:4px 8px;font-size:9px;color:#ddd;margin-top:13px;width:max-content;letter-spacing:.08em}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:10%;align-items:center}
+    .about-art{min-height:480px;position:relative;background:radial-gradient(ellipse at 55% 45%,rgba(159,73,63,.5),transparent 33%),linear-gradient(145deg,#282329,#111116)}
+    .about-art:before{content:"VF";position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:clamp(120px,20vw,250px);color:rgba(200,168,121,.14);letter-spacing:-.1em}
+    .about-art:after{content:"VISUAL / STORY / FORM";position:absolute;bottom:24px;left:24px;font-size:10px;letter-spacing:.2em;color:var(--gold)}
+    .about-copy h3{font-size:clamp(27px,3.4vw,42px);line-height:1.25;font-weight:500;margin:16px 0 24px}
+    .about-copy p{color:var(--muted);font-size:14px}
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+    .principle{border-top:1px solid var(--line);padding-top:15px}
+    .principle strong{display:block;color:var(--gold);font-size:12px;letter-spacing:.1em;margin-bottom:5px}
+    .principle span{font-size:12px;color:var(--muted)}
+    .price-wrap{border:1px solid var(--line)}
+    .price-row{display:grid;grid-template-columns:1.4fr .8fr .5fr;gap:20px;padding:20px 26px;border-bottom:1px solid var(--line);align-items:center}
+    .price-row:last-child{border-bottom:0}
+    .price-row.head{background:var(--panel);color:var(--gold);font-size:10px;letter-spacing:.15em}
+    .price-name strong{display:block;font-weight:500;font-size:15px}
+    .price-name span{font-size:11px;color:var(--muted)}
+    .price-value{font-family:Georgia,serif;font-size:21px;color:var(--ink)}
+    .price-note{font-size:12px;color:var(--muted)}
+    .price-disclaimer{font-size:11px;color:#88827b;margin-top:18px}
+    .contact{background:linear-gradient(120deg,#1b191b,#17171d 60%,#2b1e1d);padding:76px;border:1px solid var(--line);position:relative;overflow:hidden}
+    .contact:after{content:"VF";position:absolute;right:3%;top:-70px;font-family:Georgia,serif;font-size:280px;color:rgba(200,168,121,.06);pointer-events:none}
+    .contact-inner{position:relative;z-index:1;max-width:760px}
+    .contact h2{margin:15px 0 20px}
+    .contact p{color:var(--muted);font-size:14px;max-width:520px}
+    .contact-items{display:flex;gap:42px;flex-wrap:wrap;margin:34px 0}
+    .contact-item small{display:block;color:var(--gold);font-size:10px;letter-spacing:.15em;margin-bottom:7px}
+    .contact-item strong{font-size:15px;font-weight:500}
+    .contact-item .placeholder{color:#d9c7ad}
+    .contact-tip{font-size:11px!important;color:#8c8580!important}
+    footer{padding:30px 0;color:#77716b;font-size:10px;letter-spacing:.08em}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .backtop{color:var(--gold)}
+    @media(max-width:800px){
+      .nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#15151a;padding:20px 24px;flex-direction:column;gap:15px;border-bottom:1px solid var(--line)}
+      .nav-links.open{display:flex}.nav-cta{display:none}.menu-btn{display:block}
+      .hero{min-height:690px;height:88svh}.hero-art{inset:0 0 0 5%;opacity:.75}.hero-content{padding-top:35px}
+      .section{padding:78px 0}.section-head{display:block}.section-intro{margin-top:18px}
+      .manifesto,.about-grid{grid-template-columns:1fr;gap:30px}
+      .portfolio{grid-template-columns:1fr}.work-card.large{grid-row:auto;min-height:430px}
+      .work-card{min-height:310px}.about-art{min-height:330px}
+      .contact{padding:42px 28px}
+    }
+    @media(max-width:560px){
+      .wrap{width:min(var(--max),calc(100% - 36px))}
+      .hero h1{font-size:58px}.hero-meta{font-size:8px}
+      .service-grid{grid-template-columns:1fr}.service{min-height:210px;padding:27px}
+      .price-row{grid-template-columns:1fr auto;gap:8px;padding:17px}
+      .price-row.head{display:none}.price-note{grid-column:1/-1}
+      .contact-items{gap:22px;display:grid}
+      .principles{grid-template-columns:1fr;gap:14px}
+    }
+  </style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home" aria-label="映造视觉首页">
+      <span class="brand-mark">映</span><span>映造视觉<small>VISUAL FORGE</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#services">服务项目</a><a href="#works">作品集</a><a href="#about">关于我们</a><a href="#pricing">报价参考</a><a href="#contact">联系合作</a>
+    </nav>
+    <a class="nav-cta" href="#contact">START A PROJECT ↗</a>
+    <button class="menu-btn" id="menuBtn" aria-label="打开导航菜单">菜单</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-art"></div>
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="hero-kicker">INDEPENDENT VISUAL STUDIO</div>
+        <h1>让创意<br><span>拥有画面。</span></h1>
+        <div class="hero-en">MAKE IDEAS VISIBLE.</div>
+        <p class="hero-copy">映造视觉专注短视频制作、AI影像创作与数字视觉表达。以影像讲述故事，以视觉传递价值。</p>
+        <div class="actions">
+          <a class="btn primary" href="#works">浏览作品 SELECTED WORKS</a>
+          <a class="btn ghost" href="#contact">开启合作 START A PROJECT ↗</a>
+        </div>
+      </div>
+      <div class="hero-meta"><span>VISUAL STORYTELLING / DIGITAL CRAFT</span><span class="scroll">SCROLL TO EXPLORE</span><span>© VISUAL FORGE</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap manifesto">
+      <div>
+        <div class="eyebrow">01 / OUR BELIEF</div>
+        <div class="manifesto-quote">好的影像，不只是把内容呈现出来，<em>更要让人愿意看下去。</em></div>
+      </div>
+      <div class="manifesto-text">
+        <p>从一个想法、一段素材，到一支完整的视频作品。我们关注内容逻辑、画面质感与观看节奏，让每一次表达都更清晰、更有感染力。</p>
+        <p>无论是日常短视频、品牌宣传，还是AI生成影像与三维视觉，我们都以具体目标为起点，寻找合适的视觉方案。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / WHAT WE DO</div><h2>服务项目<span style="color:var(--gold)">.</span></h2></div>
+        <p class="section-intro">从内容剪辑到创意制作，提供灵活、可靠的远程视频制作支持。可按单条、批量或长期项目合作。</p>
+      </div>
+      <div class="service-grid">
+        <article class="service"><span class="service-no">01 — EDIT</span><span class="service-arrow">↗</span><h3>短视频剪辑</h3><div class="en">SHORT-FORM VIDEO EDITING</div><p>口播剪辑、字幕包装、节奏优化、配音音效与画面整理，适用于抖音、快手、小红书、B站等平台。</p></article>
+        <article class="service"><span class="service-no">02 — AI FILM</span><span class="service-arrow">↗</span><h3>AI影像创作</h3><div class="en">AI VIDEO PRODUCTION</div><p>AI画面生成、AI配音、创意短片与广告视觉，将生成式工具融入完整的视频制作流程。</p></article>
+        <article class="service"><span class="service-no">03 — BRAND</span><span class="service-arrow">↗</span><h3>商业宣传视频</h3><div class="en">BRAND & PRODUCT FILM</div><p>产品介绍、电商短视频、企业形象与品牌宣传内容，突出产品特点与核心卖点。</p></article>
+        <article class="service"><span class="service-no">04 — 3D VISUAL</span><span class="service-arrow">↗</span><h3>三维视觉与建筑表现</h3><div class="en">3D & ARCHITECTURAL VISUALIZATION</div><p>C4D三维展示、产品视觉、建筑与空间表现，为概念和设计提供更直观的视觉呈现。</p></article>
+        <article class="service"><span class="service-no">05 — GRAPHIC</span><span class="service-arrow">↗</span><h3>平面视觉设计</h3><div class="en">GRAPHIC DESIGN</div><p>视频封面、宣传海报、产品视觉图与基础图片处理，保持内容整体风格统一。</p></article>
+        <article class="service"><span class="service-no">06 — CONTENT</span><span class="service-arrow">↗</span><h3>内容视觉包装</h3><div class="en">CONTENT VISUAL PACKAGING</div><p>协助梳理视频结构、画面素材与视觉风格，让知识科普、解说和故事内容更易理解。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">03 / SELECTED WORKS</div><h2>作品集<span style="color:var(--gold)">.</span></h2></div>
+        <p class="section-intro">以下为网站视觉示意与建议作品方向。请将占位视觉替换为真实成片截图、视频封面或作品链接。</p>
+      </div>
+      <div class="portfolio">
+        <article class="work-card large"><div class="work-visual visual-architecture"></div><div class="work-overlay"><div class="work-type">ARCHITECTURE / STORYTELLING</div><h3>建筑与城市的故事</h3><p>建筑科普 · 空间叙事 · 视觉解说</p><span class="tag">概念方向 / CONCEPT</span></div></article>
+        <article class="work-card"><div class="work-visual visual-product"></div><div class="work-overlay"><div class="work-type">PRODUCT / COMMERCIAL</div><h3>产品视觉短片</h3><p>产品展示 · 商业宣传 · 视觉包装</p><span class="tag">示意视觉 / PLACEHOLDER</span></div></article>
+        <article class="work-card"><div class="work-visual visual-ai"></div><div class="work-overlay"><div class="work-type">GENERATIVE / AI FILM</div><h3>AI创意影像</h3><p>生成式画面 · 氛围塑造 · 剪辑合成</p><span class="tag">概念方向 / CONCEPT</span></div></article>
+        <article class="work-card"><div class="work-visual visual-motion"></div><div class="work-overlay"><div class="work-type">MOTION / 3D VISUAL</div><h3>三维与动态视觉</h3><p>空间表现 · 产品建模 · 动态设计</p><span class="tag">示意视觉 / PLACEHOLDER</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-art"></div>
+      <div class="about-copy">
+        <div class="eyebrow">04 / ABOUT VISUAL FORGE</div>
+        <h3>把想法变成画面，<br>把画面变成表达。</h3>
+        <p>映造视觉（VISUAL FORGE）是一间专注数字影像与视觉内容制作的独立创作工作室。我们相信，工具不断变化，但清晰的表达、可靠的交付和对画面的审美始终重要。</p>
+        <p>从前期沟通、素材整理、剪辑制作到成片交付，尽可能由同一创作流程完成，减少沟通成本，让项目推进更直接。</p>
+        <div class="principles">
+          <div class="principle"><strong>CREATIVE</strong><span>重视创意与内容表达</span></div>
+          <div class="principle"><strong>EFFICIENT</strong><span>善用工具提升制作效率</span></div>
+          <div class="principle"><strong>RELIABLE</strong><span>明确需求、节点与交付</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">05 / PRICING GUIDE</div><h2>报价参考<span style="color:var(--gold)">.</span></h2></div>
+        <p class="section-intro">以下为基础制作参考价，适合需求清晰、素材相对完整的常规项目。复杂定制项目需根据工作量单独评估。</p>
+      </div>
+      <div class="price-wrap">
+        <div class="price-row head"><div>服务内容 / SERVICE</div><div>参考价格 / PRICE</div><div>说明 / NOTE</div></div>
+        <div class="price-row"><div class="price-name"><strong>口播短视频剪辑</strong><span>30–60秒｜字幕、基础包装、节奏优化</span></div><div class="price-value">¥59–79</div><div class="price-note">按条计价</div></div>
+        <div class="price-row"><div class="price-name"><strong>知识科普视频制作</strong><span>60–90秒｜结构整理、素材剪辑、字幕包装</span></div><div class="price-value">¥169起</div><div class="price-note">按复杂度报价</div></div>
+        <div class="price-row"><div class="price-name"><strong>AI创意视频制作</strong><span>15–30秒｜AI画面生成、配音与剪辑</span></div><div class="price-value">¥199起</div><div class="price-note">含生成成本评估</div></div>
+        <div class="price-row"><div class="price-name"><strong>产品 / 企业宣传短片</strong><span>基础产品展示、品牌宣传与电商视频</span></div><div class="price-value">¥199起</div><div class="price-note">按项目报价</div></div>
+        <div class="price-row"><div class="price-name"><strong>三维视觉 / 建筑表现</strong><span>C4D产品展示、空间视觉与建筑可视化</span></div><div class="price-value">¥299起</div><div class="price-note">按项目报价</div></div>
+      </div>
+      <p class="price-disclaimer">说明：以上为初期合作参考价，并非固定报价。默认客户提供基础素材；脚本策划、复杂特效、额外素材授权、AI生成次数及工程源文件等需求，需提前沟通确认。基础报价包含一次合理修改，新增需求或方向调整另行评估。</p>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact-inner">
+          <div class="eyebrow">06 / LET'S WORK TOGETHER</div>
+          <h2>你的下一个想法，<br>从这里开始。</h2>
+          <p>如果你正在寻找视频剪辑、AI影像制作或视觉内容合作伙伴，欢迎发送项目需求。请尽量附上参考案例、素材情况、视频时长与期望交付时间。</p>
+          <div class="contact-items">
+            <div class="contact-item"><small>EMAIL / 邮箱</small><strong class="placeholder">cokyfire@gmail.com</strong></div>
+            <div class="contact-item"><small>WECHAT / 微信</small><strong class="placeholder">cokifire</strong></div>
+          </div>
+          <a class="btn primary" href="mailto:cokyfire@gmail.com?subject=%E6%98%A0%E9%80%A0%E8%A7%86%E8%A7%89%20%E9%A1%B9%E7%9B%AE%E5%90%88%E4%BD%9C">发送合作邮件 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 VISUAL FORGE / 映造视觉</span>
+    <span>MAKE IDEAS VISIBLE. &nbsp; <a class="backtop" href="#home">BACK TO TOP ↑</a></span>
+  </div>
+</footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
