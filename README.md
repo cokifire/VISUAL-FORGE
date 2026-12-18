@@ -4,7 +4,8 @@
 
 ## 文件
 - `index.html`：完整网站（HTML、CSS、JavaScript 已内嵌）
-- `assets/logo.png`：站点 Logo（导航栏品牌标识）
+- `assets/logo-dark.png`：站点 Logo 深色版（透明背景，导航栏使用，藏青色元素已改为米白以适配深色底）
+- `assets/logo.png`：站点 Logo 原始透明版（备用）
 - `assets/wechat-qr.png`：微信二维码（联系区块展示）
 - `assets/about-portrait.jpg`：主理人照片（关于我们区块，已压缩至 640×854）
 
@@ -20,7 +21,7 @@
 
 ## 联系方式与品牌
 - 邮箱、微信号已填好（`cokyfire@gmail.com` / `cokifire`），如需更换直接搜索对应文本替换即可。
-- 导航栏 Logo 使用 `assets/logo.png`，微信二维码使用 `assets/wechat-qr.png`，可随时替换同名文件更新。
+- 导航栏 Logo 使用 `assets/logo-dark.png`（透明背景、深色底专用版），微信二维码使用 `assets/wechat-qr.png`，可随时替换同名文件更新。
 
 ## 建议完善作品集
 目前作品集区域使用 CSS 制作的电影感抽象视觉作为占位示意，不代表真实客户项目。建议替换成真实作品的封面图，并将卡片链接到视频播放页或作品详情页。请勿把概念示意标注为商业案例。
